@@ -746,7 +746,9 @@ vp9enc_destory_encode_pipe()
 static void
 vp9enc_release_encode_resource()
 {
-    pthread_join(vp9enc_context.upload_thread_id, NULL);
+    if (vp9enc_context.upload_thread_value == 0) {
+        pthread_join(vp9enc_context.upload_thread_id, NULL);
+    }
     free(newImageBuffer);
 
     vaDestroySurfaces(va_dpy, surface_ids, SID_NUMBER);
